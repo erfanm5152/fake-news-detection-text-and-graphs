@@ -1,0 +1,10 @@
+networkx
+numpy
+pandas
+plotly
+scikit-learn
+imbalanced-learn
+torch
+transformers
+hazm
+jupyterlab

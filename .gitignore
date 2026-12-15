@@ -1,0 +1,13 @@
+/build/
+.venv/
+__pycache__/
+*.pyc
+*.class
+.DS_Store
+.env
+.ipynb_checkpoints/
+/data/
+/models/
+*.pkl
+*.pt
+*.pth
