@@ -10,6 +10,20 @@ Bachelor's capstone project in Computer Engineering at Amirkabir University of T
 | Graph classifiers | [04](notebooks/04-graph-classifiers.ipynb) |
 | Combination of model predictions | [05](notebooks/05-model-fusion.ipynb) |
 
+## Recorded evaluation
+
+The saved [fusion notebook](notebooks/05-model-fusion.ipynb) reports accuracy and macro F1 on a 45-item evaluation sample. Its text branch combines a BERT representation with article features. The fusion model takes the class scores from the text and graph branches as input.
+
+| Model | Accuracy | Macro F1 |
+| --- | ---: | ---: |
+| BERT with auxiliary article features | 67% | 0.66 |
+| Propagation-graph classifier | 73% | 0.71 |
+| Text and graph fusion | 71% | 0.71 |
+
+On this sample the graph classifier had the highest accuracy, and the graph and fusion classifiers had the same macro F1 at the reported precision. The values are from the original recorded classification reports.
+
+## Synthetic propagation example
+
 The training workflow uses separate datasets and checkpoints. To inspect tree features without training a model, use the synthetic example, which has seven posts, depth three, width three, and three leaves.
 
 ```powershell
