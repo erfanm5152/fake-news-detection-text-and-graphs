@@ -1,4 +1,5 @@
 """Summarize the shape of the bundled synthetic propagation tree."""
+import argparse
 from collections import Counter, defaultdict, deque
 import json
 from pathlib import Path
@@ -29,5 +30,8 @@ def summarize(tree):
 
 
 if __name__ == "__main__":
-    path = Path(__file__).with_name("cascade.json")
-    print(json.dumps(summarize(json.loads(path.read_text(encoding="utf-8"))), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cascade", type=Path, nargs="?", default=Path(__file__).with_name("cascade.json"))
+    args = parser.parse_args()
+    tree = json.loads(args.cascade.read_text(encoding="utf-8"))
+    print(json.dumps(summarize(tree), indent=2))

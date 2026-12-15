@@ -1,0 +1,29 @@
+{
+  "root": "post-0",
+  "edges": [
+    [
+      "post-0",
+      "post-1"
+    ],
+    [
+      "post-1",
+      "post-2"
+    ],
+    [
+      "post-2",
+      "post-3"
+    ],
+    [
+      "post-3",
+      "post-4"
+    ],
+    [
+      "post-4",
+      "post-5"
+    ],
+    [
+      "post-5",
+      "post-6"
+    ]
+  ]
+}
