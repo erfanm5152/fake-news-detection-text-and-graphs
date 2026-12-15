@@ -1,40 +1,62 @@
 # Fake News Detection with Text and Propagation Graphs
 
-Bachelor's capstone project in Computer Engineering at Amirkabir University of Technology. The research code compares text-based classification with structural and temporal features from repost and reply trees, then combines their predictions.
+Bachelor's capstone in Computer Engineering at Amirkabir University of Technology. The project classifies Persian news as real or fake using two sources of evidence. The text branch models the article and its linguistic features. The propagation branch models how replies and reposts spread. A late-fusion model learns from both branches' class scores.
 
-| Stage | Notebook |
-| --- | --- |
-| Propagation tree construction | [01](notebooks/01-propagation-graphs.ipynb) |
-| Feature engineering | [02](notebooks/02-feature-engineering.ipynb) |
-| Text classifier | [03](notebooks/03-text-classifier.ipynb) |
-| Graph classifiers | [04](notebooks/04-graph-classifiers.ipynb) |
-| Combination of model predictions | [05](notebooks/05-model-fusion.ipynb) |
+## Architecture
 
-## Recorded evaluation
+![Architecture showing the ParsBERT article branch and the structural and temporal propagation branch feeding four class scores into a fusion network](docs/architecture.png)
 
-The saved [fusion notebook](notebooks/05-model-fusion.ipynb) reports accuracy and macro F1 on a 45-item evaluation sample. Its text branch combines a BERT representation with article features. The fusion model takes the class scores from the text and graph branches as input.
+1. **Text.** Normalize Persian text and encode it with ParsBERT. Project the text representation to 256 dimensions, append topic, sentiment, named-entity and readability features, then estimate scores for the real and fake classes.
+2. **Propagation.** Build directed cascades from repost and reply events. Extract structural and temporal features such as depth, branching and time delays, scale the feature vectors, then classify them with the graph-feature network.
+3. **Fusion.** Concatenate the real and fake scores from each branch. The recorded fusion model maps those four values through a ten-unit hidden layer to two output scores.
 
-| Model | Accuracy | Macro F1 |
-| --- | ---: | ---: |
-| BERT with auxiliary article features | 67% | 0.66 |
-| Propagation-graph classifier | 73% | 0.71 |
-| Text and graph fusion | 71% | 0.71 |
+The [editable architecture diagram](docs/architecture.md) describes the same interfaces. The [fusion notebook](notebooks/05-model-fusion.ipynb) shows how the feature tables, saved models and scores are joined.
 
-On this sample the graph classifier had the highest accuracy, and the graph and fusion classifiers had the same macro F1 at the reported precision. The values are from the original recorded classification reports.
+## Run the examples
 
-## Synthetic propagation example
+Python 3.10 or later is enough for these examples. Both cascades are synthetic and have seven posts.
 
-The training workflow uses separate datasets and checkpoints. To inspect tree features without training a model, use the synthetic example, which has seven posts, depth three, width three, and three leaves.
-
-```powershell
+```bash
 python examples/summarize_cascade.py
+python examples/summarize_cascade.py examples/chain.json
 ```
 
-```mermaid
-flowchart LR
-    A[Article text] --> B[Text classifier]
-    C[Repost and reply events] --> D[Propagation trees and graph features]
-    D --> E[Graph classifier]
-    B --> F[Prediction fusion]
-    E --> F
-```
+![Two example cascades with the same number of nodes. The branching example has depth 3, width 3 and 3 leaves. The chain has depth 6, width 1 and 1 leaf.](docs/example-cascades.png)
+
+| Input | Posts | Maximum depth | Maximum width | Leaves |
+| --- | ---: | ---: | ---: | ---: |
+| [Branching cascade](examples/cascade.json) | 7 | 3 | 3 | 3 |
+| [Linear cascade](examples/chain.json) | 7 | 6 | 1 | 1 |
+
+Depth counts edges from the root and width counts the most posts at any single depth. The JSON inputs contain a root ID and directed parent–child pairs. The demo prints these shape statistics and runs without training data or checkpoints.
+
+## Recorded results
+
+The original fusion notebook reports the following results on the same 45-item evaluation sample, with 28 real and 17 fake items. These are aggregate values from its saved classification reports. The [metrics CSV](docs/recorded-evaluation.csv) contains the values plotted below.
+
+![Grouped bar chart comparing accuracy, macro F1 and fake-class recall for the text, graph and fusion models](docs/recorded-evaluation.png)
+
+| Model | Accuracy | Macro F1 | Fake-class precision | Fake-class recall |
+| --- | ---: | ---: | ---: | ---: |
+| ParsBERT and article features | 67% | 0.66 | 0.55 | 0.71 |
+| Propagation-graph classifier | 73% | 0.71 | 0.67 | 0.59 |
+| Text and graph fusion | 71% | 0.71 | 0.59 | 0.76 |
+
+## Conclusion
+
+The propagation model was the most accurate on this sample, correctly classifying 33 of 45 items. Fusion correctly classified 32 of 45, tied the propagation model on macro F1 at the reported precision, and detected 13 of 17 fake items compared with 10 for the propagation model. Fusion also labeled more real items as fake, as reflected in its lower fake-class precision. A single 45-item sample supports this comparison and leaves generalization to other samples open.
+
+## Notebooks and data
+
+| Stage | Notebook | Purpose |
+| --- | --- | --- |
+| Build cascades | [01 · Propagation graphs](notebooks/01-propagation-graphs.ipynb) | Construct separate reply and repost trees and inspect their structure |
+| Build article features | [02 · Feature engineering](notebooks/02-feature-engineering.ipynb) | Calculate sentiment, readability and named-entity features |
+| Train and evaluate the text branch | [03 · Text classifier](notebooks/03-text-classifier.ipynb) | Compare ParsBERT variants with different feature combinations |
+| Train and evaluate the graph branch | [04 · Graph classifiers](notebooks/04-graph-classifiers.ipynb) | Compare classifiers on cascade features |
+| Combine predictions | [05 · Model fusion](notebooks/05-model-fusion.ipynb) | Join model scores, train the fusion classifier and evaluate all three variants |
+| Build the topic feature | [Supporting notebook · News categorization](notebooks/support-news-categorization.ipynb) | Train the auxiliary category model |
+
+The repository includes the research code, runnable synthetic examples and aggregate results. The Taj dataset is confidential, including Taj records in combined datasets and derived row-level exports. The historical experiment requires the corresponding local training and evaluation tables, model checkpoints and the graph feature scaler. The notebooks retain the expected filenames for those inputs. For the original `PackDataset` imports, add [`src/`](src/) to the notebook's Python module path. The [requirements file](requirements.txt) lists the main research dependencies.
+
+The public [FakeNewsNet release](https://github.com/KaiDMML/FakeNewsNet) and the [hierarchical propagation network implementation](https://github.com/mdepak/fake-news-propagation) are available from their original maintainers. The graph notebook uses the latter's `util` package. Its public graphs are a separate resource from the confidential Persian evaluation inputs.

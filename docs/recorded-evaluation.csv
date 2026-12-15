@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,fake_precision,fake_recall,evaluation_items
+ParsBERT and article features,0.67,0.66,0.55,0.71,45
+Propagation-graph classifier,0.73,0.71,0.67,0.59,45
+Text and graph fusion,0.71,0.71,0.59,0.76,45
