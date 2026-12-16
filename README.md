@@ -87,8 +87,12 @@ The repository includes the research code, runnable synthetic examples and aggre
 
 ## Primary references
 
-- Shu, Mahudeswaran, Wang, and Liu (ICWSM 2020). The project follows this work for reply and repost cascades and for the graph branch's structural and temporal features. [Hierarchical Propagation Networks for Fake News Detection: Investigation and Exploitation](https://doi.org/10.1609/icwsm.v14i1.7329)
-- Farahani, Gharachorloo, Farahani, and Manthouri (Neural Processing Letters, 2021). ParsBERT is the pretrained encoder for the Persian article text. [ParsBERT: Transformer-based Model for Persian Language Understanding](https://link.springer.com/article/10.1007/s11063-021-10528-4)
-- Shu, Mahudeswaran, Wang, Lee, and Liu (Big Data, 2020). This paper documents the public PolitiFact and GossipCop collections used for the graph experiments. [FakeNewsNet: A Data Repository with News Content, Social Context, and Spatiotemporal Information for Studying Fake News on Social Media](https://doi.org/10.1089/big.2020.0062)
+The graph branch follows the propagation networks in [1] for reply and repost cascades and their structural and temporal features. The text branch uses ParsBERT [2] as the pretrained encoder for Persian articles. The graph experiments use the public PolitiFact and GossipCop collections documented in [3].
 
 The capstone's late-fusion classifier is the project's own design. It combines the two class scores from each branch.
+
+[1] K. Shu, D. Mahudeswaran, S. Wang, and H. Liu, “Hierarchical propagation networks for fake news detection: Investigation and exploitation,” in *Proc. Int. AAAI Conf. Web Soc. Media*, vol. 14, no. 1, 2020, pp. 626–637, doi: [10.1609/icwsm.v14i1.7329](https://doi.org/10.1609/icwsm.v14i1.7329).
+
+[2] M. Farahani, M. Gharachorloo, M. Farahani, and M. Manthouri, “ParsBERT: Transformer-based model for Persian language understanding,” *Neural Process. Lett.*, vol. 53, no. 6, pp. 3831–3847, 2021, doi: [10.1007/s11063-021-10528-4](https://link.springer.com/article/10.1007/s11063-021-10528-4).
+
+[3] K. Shu, D. Mahudeswaran, S. Wang, D. Lee, and H. Liu, “FakeNewsNet: A data repository with news content, social context, and spatiotemporal information for studying fake news on social media,” *Big Data*, vol. 8, no. 3, pp. 171–188, 2020, doi: [10.1089/big.2020.0062](https://doi.org/10.1089/big.2020.0062).
