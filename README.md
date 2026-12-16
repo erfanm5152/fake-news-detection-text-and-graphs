@@ -84,3 +84,11 @@ The repository includes the research code, runnable synthetic examples and aggre
 | Hierarchical Propagation Networks | The graph-training notebook loads the PolitiFact and GossipCop NetworkX graphs from the upstream `data/nx_network_data` layout. [Graph data and code](https://github.com/mdepak/fake-news-propagation) · [ICWSM methods paper](https://arxiv.org/abs/1903.09196) |
 | Public worked example | The [annotated PolitiFact example](docs/public-example.md) links the original article and its public propagation tree. |
 | Taj research collection | Used for the private Persian evaluation. The Taj corpus and its row-level derivatives are confidential. The repository provides synthetic examples and aggregate evaluation figures. |
+
+## Primary references
+
+- Shu, Mahudeswaran, Wang, and Liu (ICWSM 2020). The project follows this work for reply and repost cascades and for the graph branch's structural and temporal features. [Hierarchical Propagation Networks for Fake News Detection: Investigation and Exploitation](https://doi.org/10.1609/icwsm.v14i1.7329)
+- Farahani, Gharachorloo, Farahani, and Manthouri (Neural Processing Letters, 2021). ParsBERT is the pretrained encoder for the Persian article text. [ParsBERT: Transformer-based Model for Persian Language Understanding](https://link.springer.com/article/10.1007/s11063-021-10528-4)
+- Shu, Mahudeswaran, Wang, Lee, and Liu (Big Data, 2020). This paper documents the public PolitiFact and GossipCop collections used for the graph experiments. [FakeNewsNet: A Data Repository with News Content, Social Context, and Spatiotemporal Information for Studying Fake News on Social Media](https://doi.org/10.1089/big.2020.0062)
+
+The capstone's late-fusion classifier is the project's own design. It combines the two class scores from each branch.
