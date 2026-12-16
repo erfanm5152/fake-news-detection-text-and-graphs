@@ -65,4 +65,11 @@ The propagation model was the most accurate on this sample, correctly classifyin
 
 The repository includes the research code, runnable synthetic examples and aggregate results. The Taj dataset is confidential, including Taj records in combined datasets and derived row-level exports. The historical experiment requires the corresponding local training and evaluation tables, model checkpoints and the graph feature scaler. The notebooks retain the expected filenames for those inputs. For the original `PackDataset` imports, add [`src/`](src/) to the notebook's Python module path. The [requirements file](requirements.txt) lists the main research dependencies.
 
-The public [FakeNewsNet release](https://github.com/KaiDMML/FakeNewsNet) and the [hierarchical propagation network implementation](https://github.com/mdepak/fake-news-propagation) are available from their original maintainers. The graph notebook uses the latter's `util` package. Its public graphs are a separate resource from the confidential Persian evaluation inputs.
+## Dataset sources
+
+| Input | Role and source |
+| --- | --- |
+| FakeNewsNet, PolitiFact and GossipCop | Public labeled news sources underlying the graph experiments. The publisher's repository describes the collections and data-access workflow. [FakeNewsNet dataset](https://github.com/KaiDMML/FakeNewsNet) |
+| Hierarchical Propagation Networks | The graph-training notebook loads the PolitiFact and GossipCop NetworkX graphs from the upstream `data/nx_network_data` layout. [Graph data and code](https://github.com/mdepak/fake-news-propagation) · [ICWSM methods paper](https://arxiv.org/abs/1903.09196) |
+| Public worked example | The [annotated PolitiFact example](docs/public-example.md) links the original article and its public propagation tree. |
+| Taj research collection | Used for the private Persian evaluation. The Taj corpus and its row-level derivatives are confidential. The repository provides synthetic examples and aggregate evaluation figures. |
