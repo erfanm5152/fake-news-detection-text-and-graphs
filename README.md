@@ -30,6 +30,12 @@ python examples/summarize_cascade.py examples/chain.json
 
 Depth counts edges from the root and width counts the most posts at any single depth. The JSON inputs contain a root ID and directed parent–child pairs. The demo prints these shape statistics and runs without training data or checkpoints.
 
+## Real example from a public corpus
+
+FakeNewsNet lists **2007 Federal Tax Rate Schedules** as article `politifact128`. The source document includes the line “Schedule X—If your filing status is Single.” The paired public propagation tree has 29 nodes including the article root and reaches depth 3. Node labels in the figure are local to the illustration. [Walkthrough, sources and reproduction command](docs/public-example.md)
+
+![Relabeled propagation graph for the actual FakeNewsNet article politifact128](docs/public-politifact128-cascade.png)
+
 ## Recorded results
 
 The original fusion notebook reports the following results on the same 45-item evaluation sample, with 28 real and 17 fake items. These are aggregate values from its saved classification reports. The [metrics CSV](docs/recorded-evaluation.csv) contains the values plotted below.
