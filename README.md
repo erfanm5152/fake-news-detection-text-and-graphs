@@ -30,6 +30,17 @@ python examples/summarize_cascade.py examples/chain.json
 
 Depth counts edges from the root and width counts the most posts at any single depth. The JSON inputs contain a root ID and directed parent–child pairs. The demo prints these shape statistics and runs without training data or checkpoints.
 
+### Work through the structural features
+
+The demonstration starts a breadth-first traversal at the root. Each directed parent–child edge adds one to the next post's depth. Grouping visited nodes by depth gives the shape of a cascade independent of its total post count.
+
+| Distance from the root | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Branching example | 1 | 2 | 3 | 1 | 0 | 0 | 0 |
+| Chain example | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+
+For the branching example, the widest level is depth 2 with three posts. Its leaves are `post-3`, `post-4`, and `post-6`, each with no outgoing edge. For the chain, every level has width 1 and only the final post is a leaf. These structural measurements demonstrate the input representation. The trained graph branch also uses timing and emits a separate pair of class scores. [Example traversal](examples/summarize_cascade.py)
+
 ## Real example from a public corpus
 
 FakeNewsNet lists **2007 Federal Tax Rate Schedules** as article `politifact128`. The source document includes the line “Schedule X—If your filing status is Single.” The paired public propagation tree has 29 nodes including the article root and reaches depth 3. Node labels in the figure are local to the illustration. [Walkthrough, sources and reproduction command](docs/public-example.md)
