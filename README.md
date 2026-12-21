@@ -85,6 +85,15 @@ The repository includes the research code, runnable synthetic examples and aggre
 | Public worked example | The [annotated PolitiFact example](docs/public-example.md) links the original article and its public propagation tree. |
 | Taj research collection | Used for the private Persian evaluation. The Taj corpus and its row-level derivatives are confidential. The repository provides synthetic examples and aggregate evaluation figures. |
 
+## License
+
+The [MIT License](LICENSE) applies only to these two original code files.
+
+- [`src/PackDataset.py`](src/PackDataset.py)
+- [`examples/summarize_cascade.py`](examples/summarize_cascade.py)
+
+The license grant excludes all other files, including upstream-derived code, notebooks, documentation, figures, sample cascades, and data. The [public worked example](docs/public-example.md) documents the provenance of the example cascade.
+
 ## Primary references
 
 The graph branch follows the propagation networks in [1] for reply and repost cascades and their structural and temporal features. The text branch uses ParsBERT [2] as the pretrained encoder for Persian articles. The graph experiments use the public PolitiFact and GossipCop collections documented in [3].
